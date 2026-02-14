@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Yaana</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+            --romantic-red: #d62828;
+            --pink-box: #ff4d6d;
+            --shadow: 0 15px 50px rgba(0,0,0,0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg-gradient);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 2000px;
+        }
+
+        .scene {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease-in-out;
+            z-index: 10;
+        }
+
+        .hidden { opacity: 0; pointer-events: none; visibility: hidden; }
+
+        /* --- Scene 1: Gift Box --- */
+        .box-container {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateX(-15deg) rotateY(15deg);
+            margin-bottom: 50px;
+        }
+
+        .face {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: var(--pink-box);
+            border: 1px solid #e63946;
+            box-shadow: inset 0 0 40px rgba(0,0,0,0.1);
+        }
+
+        .front  { transform: rotateY(0deg) translateZ(100px); }
+        .back   { transform: rotateY(180deg) translateZ(100px); }
+        .left   { transform: rotateY(-90deg) translateZ(100px); }
+        .right  { transform: rotateY(90deg) translateZ(100px); }
+        .bottom { transform: rotateX(-90deg) translateZ(100px); background: #c9184a; }
+        
+        .lid {
+            position: absolute;
+            width: 210px;
+            height: 210px;
+            background: var(--pink-box);
+            border: 2px solid #e63946;
+            top: -5px; left: -5px;
+            transform: rotateX(90deg) translateZ(105px);
+            transform-origin: top;
+            transition: transform 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 10;
+        }
+
+        .btn-open {
+            padding: 16px 50px;
+            background: white;
+            color: var(--pink-box);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+        }
+
+        .gift-item {
+            position: absolute;
+            width: 180px;
+            opacity: 0;
+            filter: drop-shadow(0 20px 20px rgba(0,0,0,0.2));
+            transition: 2.5s ease-out;
+            pointer-events: none;
+        }
+
+        /* --- Scene 2: The Rising Heart --- */
+        .heart-message-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            animation: riseFromBottom 6s ease-out forwards;
+        }
+
+        .big-heart {
+            width: 150px;
+            height: 150px;
+            background: var(--romantic-red);
+            position: relative;
+            transform: rotate(45deg);
+            box-shadow: 0 0 50px rgba(214, 40, 40, 0.5);
+            margin-bottom: 60px;
+        }
+
+        .big-heart::before, .big-heart::after {
+            content: "";
+            width: 150px; height: 150px;
+            background: var(--romantic-red);
+            border-radius: 50%;
+            position: absolute;
+        }
+        .big-heart::before { left: -75px; }
+        .big-heart::after { top: -75px; }
+
+        .heart-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: #d62828;
+            text-shadow: 2px 2px 5px rgba(255,255,255,0.5);
+            line-height: 1.2;
+        }
+
+        /* --- Scene 3: Envelope --- */
+        .envelope {
+            width: 400px; height: 260px;
+            background: #fff;
+            position: relative;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+            transform-style: preserve-3d;
+        }
+
+        .envelope-top {
+            position: absolute; top: 0; width: 0; height: 0;
+            border-left: 200px solid transparent;
+            border-right: 200px solid transparent;
+            border-top: 150px solid #f3f3f3;
+            transform-origin: top;
+            transition: transform 1.2s ease;
+            z-index: 4;
+        }
+
+        .paper {
+            position: absolute; width: 360px; height: 240px;
+            background: #fff; left: 20px; top: 10px; padding: 40px;
+            text-align: center; font-family: 'Great Vibes', cursive;
+            font-size: 2.2rem; color: #333; z-index: 1;
+            transition: transform 1.8s ease;
+            border: 1px solid #eee;
+        }
+
+        /* --- Scene 4: Question --- */
+        .question-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 60px;
+            border-radius: 40px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-yes { background: #ff4d6d; color: white; padding: 15px 50px; border: none; border-radius: 50px; font-size: 1.2rem; cursor: pointer; margin-right: 15px; font-weight: bold; }
+        .btn-no { background: #adb5bd; color: white; padding: 15px 50px; border: none; border-radius: 50px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+
+        @keyframes riseFromBottom {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-20px) scale(1); opacity: 1; }
+        }
+
+        .popup {
+            position: fixed; background: white; padding: 50px; border-radius: 30px;
+            text-align: center; z-index: 100; display: none; box-shadow: 0 50px 100px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio plays immediately on click -->
+    <audio id="bgMusic">
+        <source src="https://vocaroo.com/media/download/main/1i5KjktG94SC" type="audio/mpeg">
+    </audio>
+
+    <!-- Scene 1: Gift -->
+    <div id="scene-gift" class="scene">
+        <div style="display:flex; flex-direction:column; align-items:center;">
+            <div class="box-container">
+                <div class="lid" id="boxLid"></div>
+                <div class="gift-box">
+                    <div class="face front"></div>
+                    <div class="face back"></div>
+                    <div class="face left"></div>
+                    <div class="face right"></div>
+                    <div class="face bottom"></div>
+                </div>
+            </div>
+            <button class="btn-open" id="openBtn" onclick="startValentineSequence()">Open</button>
+        </div>
+        <img id="flowers" class="gift-item" src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=400&q=80">
+        <img id="chocolates" class="gift-item" src="https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=400&q=80">
+    </div>
+
+    <!-- Scene 2: Heart Scene (Replaced Airplane) -->
+    <div id="scene-heart" class="scene hidden">
+        <div class="heart-message-container">
+            <div class="big-heart"></div>
+            <div class="heart-text">
+                I love you my Yaana <br>
+                You are only mine
+            </div>
+        </div>
+    </div>
+
+    <!-- Scene 3: Letter -->
+    <div id="scene-letter" class="scene hidden">
+        <div class="envelope">
+            <div class="envelope-top" id="lid-flap"></div>
+            <div class="paper" id="paper">
+                <p>I love you my Yaana</p>
+                <p>You are only mine</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scene 4: Final Question -->
+    <div id="scene-question" class="scene hidden">
+        <div class="question-card">
+            <h1 style="font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 30px;">Will you be my Valentine</h1>
+            <button class="btn-yes" onclick="showFinal('yes')">Yes</button>
+            <button class="btn-no" onclick="showFinal('no')">No</button>
+        </div>
+    </div>
+
+    <div id="pop-yes" class="popup">
+        <h2 style="font-family: 'Playfair Display', serif; color: #ff4d6d; font-size: 2rem;">I am so happy you said yes</h2>
+        <p style="margin: 20px 0;">You made my world more beautiful</p>
+        <p style="font-family: 'Great Vibes', cursive; font-size: 3rem; color: #ff4d6d;">I love you, Yaana</p>
+    </div>
+
+    <div id="pop-no" class="popup">
+        <h2 style="color: #666;">It is okay</h2>
+        <p style="margin: 20px 0;">Your happiness matters most</p>
+        <p>You will always be special to me</p>
+    </div>
+
+    <script>
+        function startValentineSequence() {
+            // PLAY MUSIC IMMEDIATELY
+            const music = document.getElementById('bgMusic');
+            music.play();
+
+            // 1. Open Box Animation
+            document.getElementById('openBtn').style.display = 'none';
+            document.getElementById('boxLid').style.transform = 'rotateX(-130deg) translateZ(105px) translateY(-50px)';
+            
+            setTimeout(() => {
+                const fl = document.getElementById('flowers');
+                const ch = document.getElementById('chocolates');
+                fl.style.opacity = '1'; fl.style.transform = 'translate(-130px, -230px) rotate(-10deg)';
+                ch.style.opacity = '1'; ch.style.transform = 'translate(130px, -210px) rotate(10deg)';
+            }, 600);
+
+            // 2. Transition to Rising Heart Scene (Replacing Airplanes)
+            setTimeout(() => {
+                transition('scene-gift', 'scene-heart');
+            }, 5000);
+
+            // 3. Transition to Letter Scene
+            setTimeout(() => {
+                transition('scene-heart', 'scene-letter', () => {
+                    setTimeout(() => {
+                        document.getElementById('lid-flap').style.transform = 'rotateX(180deg)';
+                        setTimeout(() => {
+                            const p = document.getElementById('paper');
+                            p.style.transform = 'translateY(-180px) scale(1.1)';
+                            p.style.zIndex = '10';
+                        }, 1000);
+                    }, 1000);
+                });
+            }, 12000);
+
+            // 4. Transition to Final Question
+            setTimeout(() => {
+                transition('scene-letter', 'scene-question');
+            }, 19000);
+        }
+
+        function transition(oldId, newId, callback) {
+            document.getElementById(oldId).style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById(oldId).style.display = 'none';
+                const next = document.getElementById(newId);
+                next.classList.remove('hidden');
+                next.style.visibility = 'visible';
+                if(callback) callback();
+            }, 1000);
+        }
+
+        function showFinal(choice) {
+            const popup = document.getElementById(`pop-${choice}`);
+            popup.style.display = 'block';
+            popup.style.top = '50%'; popup.style.left = '50%';
+            popup.style.transform = 'translate(-50%, -50%)';
+            document.getElementById('scene-question').style.filter = 'blur(15px)';
+        }
+    </script>
+</body>
+</html>
